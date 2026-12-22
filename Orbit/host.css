@@ -1,0 +1,132 @@
+/* Move only the centred columns, keeping the scroll host and its controls fixed. */
+html[data-orbit] #root [data-app-shell-main-pane] :is(
+  [data-thread-user-message-navigation-content],
+  [data-thread-scroll-footer] [data-thread-composer-backdrop]
+) {
+  left: var(--orbit-shift);
+  transition: left 280ms cubic-bezier(.22, .8, .3, 1);
+}
+html[data-orbit] #root [data-app-shell-main-pane]::before {
+  translate: var(--orbit-shift) 0;
+  transition: translate 280ms cubic-bezier(.22, .8, .3, 1);
+}
+/* The wallpaper never resizes the native workspace or title bar. */
+html[data-orbit] {
+  background: #080f1e !important;
+  --orbit-paper: light-dark(#f3f7fd, #0b1322);
+  --orbit-type: light-dark(#0b1a33, #ebf5ff);
+  --orbit-wash: color-mix(in srgb, var(--orbit-paper) var(--orbit-opacity), transparent);
+}
+html[data-orbit][data-theme="dark"] {
+  --orbit-paper: #0b1322;
+  --orbit-type: #ebf5ff;
+}
+html[data-orbit] :is(body, #root, #root [data-app-shell-frame], #root [data-app-shell-surface-backing]) {
+  background: transparent !important;
+}
+html[data-orbit] #root [data-app-shell-workspace-row] {
+  background: transparent !important;
+}
+/* Keep the native window buttons and menus available above the wallpaper. */
+html[data-orbit]
+  #root
+  :is(
+    [data-app-shell-frame] > :has(> [role="menubar"]),
+    [data-app-shell-frame] > .select-none:has([role="menubar"]),
+    [data-app-shell-frame] > [role="menubar"],
+    [data-app-shell-titlebar]
+  ) {
+  background: color-mix(in srgb, var(--orbit-paper) 81%, transparent) !important;
+  backdrop-filter: blur(19px);
+  box-shadow: inset 0 -1px #839abc29;
+}
+html[data-orbit]
+  #root
+  :is(
+    [data-app-shell-left-panel-appearance],
+    [data-app-shell-workspace-row]
+      > aside:not([data-app-shell-left-panel-appearance]):has([data-sidebar-navigation-root]),
+    [data-app-shell-workspace-row] > aside[data-sidebar-navigation-root]
+  ) {
+  background: color-mix(in srgb, var(--orbit-paper) 74%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(1.15);
+}
+html[data-orbit] #root [data-app-shell-main-surface] {
+  background:
+    linear-gradient(145deg, #b0cdff0c, transparent 30%, #89aff711), var(--orbit-wash) !important;
+  backdrop-filter: blur(var(--orbit-blur)) saturate(1.12);
+  box-shadow: inset -1px 0 #e0f2ff63;
+}
+/* Frost belongs to conversation surfaces only, never to the HUD texture. */
+html[data-orbit] #root [data-app-shell-main-surface]:has([data-app-shell-main-pane]) {
+  background: transparent !important;
+  backdrop-filter: none;
+}
+html[data-orbit] #root [data-app-shell-main-pane]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--orbit-paper) var(--orbit-opacity), transparent);
+  backdrop-filter: blur(var(--orbit-blur));
+  --reading-edge: calc((100% - var(--orbit-reading-width)) / 2 - 16px);
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(var(--reading-edge) - 40px),
+    black var(--reading-edge),
+    black calc(100% - var(--reading-edge)),
+    transparent calc(100% - var(--reading-edge) + 40px)
+  );
+}
+html[data-orbit] #root [data-app-shell-focus-area="right-panel"][data-resize-at-start] {
+  background: color-mix(in srgb, var(--orbit-paper) 77%, transparent);
+  backdrop-filter: blur(16px);
+}
+html[data-orbit] #root :is([data-markdown-text-style], .sidebar-item, [data-app-shell-titlebar]) {
+  --color-text-tertiary: color-mix(in srgb, var(--orbit-type) 75%, var(--orbit-paper));
+}
+html[data-orbit] #root [data-markdown-text-style] {
+  text-shadow: 0 0 5px color-mix(in srgb, var(--orbit-paper) 64%, transparent);
+}
+html[data-orbit]
+  #root
+  :is([data-user-message-bubble], .bg-user-message, [data-composer-surface-variant]) {
+  background: color-mix(in srgb, var(--orbit-paper) 72%, #74acde19) !important;
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px #9cadc342,
+    inset 0 1px #fff4,
+    0 8px 32px #03102d15;
+}
+html[data-orbit] #root [data-composer-surface-variant]:focus-within {
+  outline: 1px solid color-mix(in srgb, var(--orbit-tint) 55%, #8298af);
+}
+html[data-orbit] #root :is([data-thread-composer-backdrop], [data-composer-body], [data-app-shell-fade]) {
+  --composer-surface-overlay-background: transparent;
+  background-color: transparent !important;
+}
+
+html[data-orbit] #orbit-projection::before {
+  content: "";
+  position: absolute;
+  inset: -36px;
+  background: var(--orbit-wall) center / cover;
+  filter: blur(36px) brightness(0.5);
+}
+/* When the text occupies the entire pane, put the frost behind actual
+   messages so that the projection remains visible between turns. */
+html[data-orbit-compact] #root [data-app-shell-main-pane]::before {
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--orbit-paper) 24%, transparent);
+}
+html[data-orbit-compact]
+  #root
+  [data-turn-transcript]
+  :is([data-markdown-text-style], [data-turn-response], [data-turn-summary-slot]):not(
+    [data-turn-response] *
+  ) {
+  background-color: var(--orbit-wash);
+  backdrop-filter: blur(var(--orbit-blur));
+  border-radius: 10px;
+  box-shadow: 0 0 12px 5px var(--orbit-wash);
+}

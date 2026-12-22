@@ -1,0 +1,23 @@
+# Local production assets and earlier wallpaper editions
+/Astra/
+/Luna/
+/Sol/
+/Terra/
+/Cabin/
+/Berth/
+/Horizon/
+/Parallax/
+/Voyage/
+/Wallpaper/
+/Four_Orbits.jpg
+/Source/Maps/
+/Production.local.md
+
+# Local tooling
+/.js
+__pycache__/
+.ruff_cache/
+*.blend1
+node_modules/
+Thumbs.db
+.DS_Store
