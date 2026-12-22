@@ -38,6 +38,7 @@
 
 # Local tooling
 /releases/
+/Orbit/*.lnk
 /.js
 __pycache__/
 .ruff_cache/
