@@ -60,7 +60,7 @@ node Orbit\build.mjs
 
 ## 授权与致谢
 
-- **角色形象**：Astra 的角色形象来自 **ZipZipPipe**，受非商用协议约束，仅限非商业使用。插件的 MIT 许可不包含角色形象的商业使用权。
+- **角色形象**：Astra 的角色形象来自 **ZipZipPipe**，受非商用协议约束，仅限非商业使用。模型和插件的 MIT 许可均不包含角色形象的商业使用权。
 - **插件代码**：Orbit 插件本身的原创代码采用 [MIT 许可证](../LICENSE)。
-- **3D 模型与绑定**：由 **ardrxrd** 制作，见 [模型许可](../LICENSE-MODEL)。
+- **3D 模型与绑定**：由 **ardrxrd** 制作，源自 [xxxxxxur/GPT_Astra_--_blender--](https://github.com/xxxxxxur/GPT_Astra_--_blender--)，采用 [MIT 许可证](../LICENSE-MODEL)。
 - **第三方组件**：Windows 启动器使用了 [Codex Prism](https://github.com/XiGuaOhh/codex-prism/tree/98d1c95369462f023b6ad519edfd2980ef63d44c) 的 `win-codex-native.cs` 和 `target-filter.mjs`。这两个文件保留 [GPL-3.0-only](prism/LICENSE) 许可，包含它们的组合版本不能仅按 MIT 分发。
