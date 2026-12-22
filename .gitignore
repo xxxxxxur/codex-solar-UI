@@ -13,12 +13,35 @@
 /Source/Maps/
 /Production.local.md
 
+# Offline scene builders for the local Blender projects.
+# Keep the Orbit render pipeline and its performance.py dependency.
+/Source/*.py
+!/Source/client_plates.py
+!/Source/client_depth.py
+!/Source/cinema.py
+!/Source/performance.py
+
+# Scratch scripts, local environments and temporary output
+/*.py
+/tmp/
+/temp/
+/scratch/
+.venv/
+.pytest_cache/
+.mypy_cache/
+*.py[cod]
+*.tmp
+*.log
+*.bak
+*.swp
+*~
+
 # Local tooling
 /releases/
 /.js
 __pycache__/
 .ruff_cache/
-*.blend1
+*.blend[0-9]*
 node_modules/
 Thumbs.db
 .DS_Store
