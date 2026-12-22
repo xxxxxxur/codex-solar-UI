@@ -8,12 +8,14 @@
 
 同帧对照：[Terra](Terra-Comparison.jpg) · [Sol](Sol-Comparison.jpg)。左侧为纯 Cycles，右侧为当前的 Eevee 人物与 Cycles 背景。
 
+固定到开始菜单：运行 Install.cmd 后，在开始菜单搜索「Codex + Orbit」，右键选择「固定到“开始”」。也可直接右键解压后的 Codex + Orbit.exe 固定。请保留整个文件夹，卸载前先取消固定。
+
 ## 在 Windows 桌面端使用
 
 适配本机的 ChatGPT（MSIX 包 `OpenAI.Codex`，26.1215.9514.0），需要 Node.js 22.4+ 和系统自带的 .NET Framework 编译器。本机使用 Node.js 24。无需管理员权限。
 
 1. 保存工作，在系统托盘退出 ChatGPT。仅关窗口可能仍在后台运行。
-2. 将文件夹放在固定位置，双击 `Install.cmd`，再从桌面或开始菜单打开 **Codex + Orbit**。从该入口启动时会自动加载主题，启动器最小化运行。原版图标不变。也可免安装运行 `Orbit.cmd`。首次运行会把本地窗口助手编译到 `%LOCALAPPDATA%\OrbitCabin`。不要另开其他主题启动器。
+2. 将文件夹放在固定位置，双击 `Install.cmd`，再从桌面或开始菜单打开 **Codex + Orbit**。从该入口启动时会自动加载主题，启动器在后台运行，不打开命令行窗口。原版图标不变。也可免安装运行 `Orbit.cmd`。首次运行会把本地窗口助手编译到 `%LOCALAPPDATA%\OrbitCabin`。不要另开其他主题启动器。
 3. 点会话右上角的**行星**直接打开设置，或按 **Alt + Shift + O**。再次点击、点外部或按 Esc 关闭。投影始终在会话背景上运行，不占用侧栏，不拦截文字选择、滚轮或 Windows 顶栏拖动。
 4. 选择 Luna、Terra、Sol 或 Astra。「跟随模型」仅识别模型控件中的这四个名字，无法识别时保留上一幕，首次默认 Terra。换背景不会切换模型。
 5. **Alt + Shift + P** 暂停/播放壁纸，**Alt + Shift + H** 单独暂停/播放 HUD 和任务环。壁纸停在哪一帧，投影就沿用那一帧的光点和遮挡。暂停 HUD 只冻结动效；实际任务、文件及用量仍然更新。系统选择减少动态时，壁纸默认暂停。

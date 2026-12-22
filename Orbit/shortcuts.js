@@ -3,7 +3,7 @@
 var shell = new ActiveXObject("WScript.Shell");
 var files = new ActiveXObject("Scripting.FileSystemObject");
 var folder = files.GetParentFolderName(WScript.ScriptFullName);
-var launcher = files.BuildPath(folder, "Orbit.cmd");
+var launcher = files.BuildPath(folder, "Codex + Orbit.exe");
 var marker = "OrbitCabin - Codex + Orbit";
 var action = WScript.Arguments.Item(0);
 var destinations = ["Desktop", "Programs"];
@@ -11,7 +11,7 @@ var links = [];
 
 if (action !== "install" && action !== "uninstall") WScript.Quit(2);
 if (action === "install" && !files.FileExists(launcher)) {
-  WScript.Echo("Missing Orbit.cmd. Extract the complete archive first.");
+  WScript.Echo("Missing Codex + Orbit.exe. Extract the complete archive first.");
   WScript.Quit(1);
 }
 
@@ -27,7 +27,8 @@ for (var i = 0; i < destinations.length; i++) {
     if (action === "install") WScript.Quit(1);
     continue;
   }
-  if (action === "uninstall" && link.TargetPath.toLowerCase() !== launcher.toLowerCase()) continue;
+  if (action === "uninstall" && link.TargetPath.toLowerCase() !== launcher.toLowerCase()
+      && link.TargetPath.toLowerCase() !== files.BuildPath(folder, "Orbit.cmd").toLowerCase()) continue;
   links.push({ path: path, link: link });
 }
 
@@ -40,7 +41,8 @@ for (var j = 0; j < links.length; j++) {
     entry.link.TargetPath = launcher;
     entry.link.WorkingDirectory = folder;
     entry.link.Description = marker;
-    entry.link.WindowStyle = 7;
+    entry.link.IconLocation = launcher + ",0";
+    entry.link.WindowStyle = 1;
     entry.link.Save();
     WScript.Echo("Created: " + entry.path);
   }

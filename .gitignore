@@ -39,6 +39,7 @@
 # Local tooling
 /releases/
 /Orbit/*.lnk
+/Orbit/Codex + Orbit.exe
 /.js
 __pycache__/
 .ruff_cache/
