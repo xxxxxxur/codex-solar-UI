@@ -14,6 +14,7 @@
 /Production.local.md
 
 # Local tooling
+/releases/
 /.js
 __pycache__/
 .ruff_cache/

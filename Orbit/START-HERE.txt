@@ -1,0 +1,35 @@
+Orbit · 领航观景舱  |  Windows 版
+
+先解压整个 ZIP，不要从压缩包内直接运行。
+
+只看壁纸
+  用新版 Edge 或 Chrome 打开 index.html。无需 Node.js 或 Blender。
+  点击右上角行星切换四幕。独立预览不连接客户端，不显示真实任务数据。
+
+用作 ChatGPT / Codex 桌面背景
+  适配 Windows 的 OpenAI.Codex 桌面包，已测试版本 26.1215.9514.0。
+  需要 Node.js 22.4+（建议 24）及系统 .NET Framework 编译器。
+  Node.js 下载：https://nodejs.org/
+
+  启动器使用本机随机调试端口。其他本机进程可能借此访问客户端，
+  请只在可信电脑上使用。如不希望开启调试接口，请选择独立预览。
+
+  1. 保存工作，在系统托盘中彻底退出 ChatGPT。
+  2. 双击 Orbit.cmd，保持启动器窗口打开。无需管理员权限。
+  3. 点击行星调整背景、磨砂和跟随模型；用旁边的箭头左移或居中会话。
+
+  Alt + Shift + O    打开或关闭设置
+  Alt + Shift + P    暂停或播放壁纸
+  Alt + Shift + H    暂停或播放 HUD
+
+恢复原版
+  在启动器按 Ctrl+C，再从托盘退出客户端，用原快捷方式重新启动。
+  仅隐藏主题不会关闭调试接口。
+
+授权
+  Astra 角色形象来自 ZipZipPipe，仅限非商业使用。
+  模型与绑定：ardrxrd，MIT，见 LICENSE-MODEL。
+  https://github.com/xxxxxxur/GPT_Astra_--_blender--
+  Orbit 原创插件代码：MIT，见 LICENSE。上述 MIT 许可不含角色形象商业使用权。
+  启动器使用 Codex Prism 的 GPL-3.0-only 组件，见 prism/LICENSE。
+  https://github.com/XiGuaOhh/codex-prism
