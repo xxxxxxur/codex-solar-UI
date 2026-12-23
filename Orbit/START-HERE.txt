@@ -7,7 +7,7 @@ Orbit · 领航观景舱  |  Windows 版
   点击右上角行星切换四幕。独立预览不连接客户端，不显示真实任务数据。
 
 用作 ChatGPT / Codex 桌面背景
-  适配 Windows 的 OpenAI.Codex 桌面包，已测试版本 26.1215.9514.0。
+  适配 Windows 的 OpenAI.Codex 桌面包，已测试版本 26.1218.5643.0。
   需要 Node.js 22.4+（建议 24）及系统 .NET Framework 编译器。
   Node.js 下载：https://nodejs.org/
 

@@ -27,6 +27,10 @@ html[data-orbit] :is(body, #root, #root [data-app-shell-frame], #root [data-app-
 html[data-orbit] #root [data-app-shell-workspace-row] {
   background: transparent !important;
 }
+/* 26.1218 paints the opaque page backing on a pseudo-element. */
+html[data-orbit] #root [data-app-shell-surface-backing]::before {
+  background: transparent !important;
+}
 /* Keep the native window buttons and menus available above the wallpaper. */
 html[data-orbit]
   #root

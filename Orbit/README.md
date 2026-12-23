@@ -12,7 +12,7 @@
 
 ## 在 Windows 桌面端使用
 
-适配本机的 ChatGPT（MSIX 包 `OpenAI.Codex`，26.1215.9514.0），需要 Node.js 22.4+ 和系统自带的 .NET Framework 编译器。本机使用 Node.js 24。无需管理员权限。
+适配本机的 ChatGPT（MSIX 包 `OpenAI.Codex`，26.1218.5643.0），需要 Node.js 22.4+ 和系统自带的 .NET Framework 编译器。本机使用 Node.js 24。无需管理员权限。
 
 1. 保存工作，在系统托盘退出 ChatGPT。仅关窗口可能仍在后台运行。
 2. 将文件夹放在固定位置，双击 `Install.cmd`，再从桌面或开始菜单打开 **Codex + Orbit**。从该入口启动时会自动加载主题，启动器在后台运行，不打开命令行窗口。原版图标不变。也可免安装运行 `Orbit.cmd`。首次运行会把本地窗口助手编译到 `%LOCALAPPDATA%\OrbitCabin`。不要另开其他主题启动器。

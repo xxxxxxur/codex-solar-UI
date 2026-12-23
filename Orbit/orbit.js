@@ -328,13 +328,22 @@
     const height = innerHeight - menuHeight;
     base.style.top = menuHeight + "px";
     const side = document.querySelector("#root [data-app-shell-workspace-row] > aside");
-    const inspector = document.querySelector(
-      '[data-app-shell-workspace-row] [data-app-shell-focus-area="right-panel"][data-resize-at-start]',
-    );
-    const sidebar = side?.getBoundingClientRect().width || 0;
-    const rightPanel = inspector?.getBoundingClientRect().width || 0;
+    // Swipe navigation retains hidden pages. Measure the active pane itself.
+    const page = document.querySelector('[data-app-shell-active-page="true"]') || document;
+    const pane = page.querySelector("[data-app-shell-main-pane]");
+    const column = page.querySelector("[data-thread-scroll-footer] [data-thread-composer-backdrop]");
+    if (pane !== watchedPane || column !== watchedColumn) {
+      if (watchedPane) observer.unobserve(watchedPane);
+      if (watchedColumn) observer.unobserve(watchedColumn);
+      if (pane) observer.observe(pane);
+      if (column) observer.observe(column);
+      watchedPane = pane;
+      watchedColumn = column;
+    }
+    const bounds = pane?.getBoundingClientRect();
+    const sidebar = bounds?.width ? bounds.left : side?.getBoundingClientRect().width || 0;
+    const rightPanel = bounds?.width ? Math.max(0, width - bounds.right) : 0;
     const available = Math.max(1, width - sidebar - rightPanel);
-    const column = document.querySelector("[data-thread-scroll-footer] [data-thread-composer-backdrop]");
     const columnWidth = Math.min(available, column?.getBoundingClientRect().width || 768);
     const gutter = (available - columnWidth) / 2;
     const show = live && prefs.enabled;
@@ -526,8 +535,12 @@
   const sidebar = document.querySelector("#root [data-app-shell-workspace-row] > aside");
   const observer = new ResizeObserver(layout);
   if (sidebar) observer.observe(sidebar);
-  const mainPane = document.querySelector("[data-app-shell-main-pane]");
-  if (mainPane) observer.observe(mainPane);
+  let watchedPane = null, watchedColumn = null;
+  const navigation = new MutationObserver(layout);
+  if (live) navigation.observe(document.body, {
+    subtree: true,
+    attributeFilter: ["data-app-shell-active-page"],
+  });
 
   window.__orbitCabin = {
     request() {
@@ -559,6 +572,7 @@
       lifetime.abort();
       cancelAnimationFrame(raf);
       observer.disconnect();
+      navigation.disconnect();
       projector?.dispose();
       base.querySelectorAll("video").forEach((v) => v.pause());
       base.remove();
