@@ -1,5 +1,5 @@
 // UI controls, activity labels, typed file references and client usage reports.
-// Never parse prompts, command lines, output, file contents or reasoning.
+// Only count visible assistant characters. Never store text or inspect tool output.
 function watchClient(onChange, signal) {
   const samples = new Map();
   const turns = new Map();
@@ -109,6 +109,7 @@ function watchClient(onChange, signal) {
     )
       return;
     const key = splitKey(host, p.threadId);
+    if (key === activeKey && (m.method === "item/started" || m.method === "turn/started" || m.method === "turn/completed")) resetSpeed();
     const turn = p.turnId || p.turn?.id;
     if (typeof turn === "string") remember(turns, turn, key);
     const entry = samples.get(key) || {};
@@ -126,9 +127,12 @@ function watchClient(onChange, signal) {
     } else if (m.method === "thread/tokenUsage/updated") {
       const report = p.tokenUsage;
       if (!report?.total) return;
+      if (entry.turn && turn && entry.turn !== turn) return;
       const { total, last } = report;
       entry.input = numeric(total.inputTokens);
       entry.output = numeric(total.outputTokens);
+      const cached = numeric(total.cachedInputTokens);
+      entry.cached = valid(entry.input) && valid(cached) && cached <= entry.input ? cached : null;
       entry.total =
         numeric(total.totalTokens) ??
         (valid(entry.input) && valid(entry.output) ? entry.input + entry.output : null);
@@ -140,7 +144,9 @@ function watchClient(onChange, signal) {
       entry.capacity = numeric(report.modelContextWindow);
     } else {
       entry.operation = null;
-      if (m.method === "turn/started") entry.files = [];
+      if (m.method === "turn/started") {
+        entry.files = [];
+      }
       entry.turn = turn;
       entry.status = m.method === "turn/started" ? "active" : p.turn?.status;
     }
@@ -212,6 +218,54 @@ function watchClient(onChange, signal) {
       if (/^(?:[a-z]:[\\/]|\.{0,2}\/)/i.test(path)) recordFile(references, path, "引用");
     }
     return references;
+  }
+
+  // Keep only numeric samples from one visible assistant message at a time.
+  let stream = null;
+  let history = [];
+  let speed = null;
+  let lastLength = 0;
+
+  function resetSpeed() {
+    stream = null;
+    history = [];
+    speed = null;
+    lastLength = 0;
+  }
+
+  function measureOutput(transcript, busy) {
+    const response = busy && !document.hidden && transcript
+      ? transcript.querySelectorAll("[data-response-update-host]:not([data-completed-response-item])")
+      : null;
+    const host = response?.[response.length - 1];
+    const body = host?.querySelector("[data-markdown-text-style]") || host;
+    if (!body || !visible(body)) {
+      resetSpeed();
+      return null;
+    }
+    const now = performance.now();
+    const text = body.textContent;
+    const tail = history[history.length - 1];
+    if (stream !== host || text.length < lastLength || (tail && now - tail.time > 900)) {
+      resetSpeed();
+      stream = host;
+      lastLength = text.length;
+      history.push({ time: now, tokens: 0 });
+      return null;
+    }
+    if (lastLength === text.length) return speed;
+
+    // Approximate token density for Latin text, digits and CJK. Never count
+    // the initial batch: its delivery interval is unknown.
+    const added = text.slice(lastLength);
+    lastLength = text.length;
+    const ascii = added.match(/[\x00-\x7f]/g)?.length || 0;
+    const tokens = ascii / 4 + (added.length - ascii) * 0.8;
+    history.push({ time: now, tokens: tail.tokens + tokens });
+    while (history.length > 2 && now - history[0].time > 3000) history.shift();
+    const seconds = (now - history[0].time) / 1000;
+    if (seconds >= 0.45) speed = (history[history.length - 1].tokens - history[0].tokens) / seconds;
+    return speed;
   }
 
   function sample() {
@@ -342,6 +396,7 @@ function watchClient(onChange, signal) {
       context = Math.min(100, (100 * entry.used) / entry.capacity);
     const quota = (limits.get(host) || []).filter((w) => !w.reset || w.reset * 1000 > Date.now());
     const changed = activeKey !== key || (!key && lastTurn !== turn);
+    if (changed) resetSpeed();
     const files = currentFiles(page, entry);
     const data = {
       files,
@@ -356,6 +411,9 @@ function watchClient(onChange, signal) {
       capacity: entry.capacity,
       input: entry.input,
       output: entry.output,
+      tps: measureOutput(transcript, busy && !waiting && !stale),
+      cached: entry.cached,
+      cacheHit: entry.input && valid(entry.cached) ? 100 * entry.cached / entry.input : null,
       total: entry.total,
     };
     // A reused composer can briefly retain the prior conversation's slot.
@@ -394,6 +452,6 @@ function watchClient(onChange, signal) {
   sample();
   interval = setInterval(() => {
     if (!document.hidden) sample();
-  }, 420);
+  }, 180);
   signal.addEventListener("abort", () => clearInterval(interval), { once: true });
 }

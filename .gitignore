@@ -38,6 +38,7 @@
 
 # Local tooling
 /releases/
+/Project Astra/
 /Orbit/*.lnk
 /Orbit/Codex + Orbit.exe
 /.js

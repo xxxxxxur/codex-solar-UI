@@ -5,6 +5,7 @@ Orbit · 领航观景舱  |  Windows 版
 只看壁纸
   用新版 Edge 或 Chrome 打开 index.html。无需 Node.js 或 Blender。
   点击右上角行星切换四幕。独立预览不连接客户端，不显示真实任务数据。
+  5 秒开屏可点击或按键跳过。在行星设置中可重播或关闭启动开屏。
 
 用作 ChatGPT / Codex 桌面背景
   适配 Windows 的 OpenAI.Codex 桌面包，已测试版本 26.1218.5643.0。

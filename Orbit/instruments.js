@@ -272,6 +272,21 @@ function instrumentArt() {
     );
     pen.restore();
 
+    // A paired readout on the upper limb, clear of the file tree.
+    pen.save();
+    if (name === "Terra") pen.translate(-26, -19);
+    const rate = Number.isFinite(data.tps) ? data.tps.toFixed(1) : "—";
+    const hit = Number.isFinite(data.cacheHit) ? data.cacheHit.toFixed(1) + "%" : "—";
+    line([[-304, -231], [-149, -231], [-132, -214]], 0.65);
+    type("≈ TPS", -302, -243, 12, 0.93, ink);
+    type("CACHE", -221, -243, 12, 0.93, ink);
+    type(rate, -302, -215, 17, 0.95);
+    type(hit, -221, -215, 17, 0.95);
+    if (Number.isFinite(data.cacheHit)) {
+      line([[-221, -231], [-221 + 0.72 * data.cacheHit, -231]], 0.98, 2.4, white);
+    }
+
+    pen.restore();
     // Clear the rising window sills without moving the central sight.
     const lift = { Luna: 45, Terra: 54 }[name] || 0;
     const percent = data.context;

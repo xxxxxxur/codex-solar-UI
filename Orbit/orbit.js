@@ -31,6 +31,7 @@
     hudPause: saved.hudPause === true,
     dim: Number.isFinite(saved.dim) ? Math.max(0, Math.min(85, saved.dim)) : 12,
     enabled: saved.enabled !== false,
+    intro: saved.intro !== false,
     leftAlign: saved.leftAlign === true,
   };
   function save() {
@@ -109,8 +110,17 @@
   <label>会话底色 <output></output><input type="range" min="42" max="92" id="opacity"></label>
   <label>会话磨砂 <output></output><input type="range" min="0" max="24" id="blur"></label>
   <button id="quota" hidden></button>
+  <dl id="usage" hidden>
+    <dt title="仅按可见回复连续增长时的字符量估算，不计工具等待">实时输出速度 ≈</dt><dd id="tps"></dd>
+    <dt>会话输入缓存命中率</dt><dd id="hit"></dd>
+    <dt>命中 / 未命中 tokens</dt><dd id="split"></dd>
+  </dl>
   <details id="fileList" hidden><summary>任务文件</summary><div></div></details>
   <p id="info" role="status"></p>
+  <div class="controls">
+    <button id="intro" role="switch">启动开屏<span></span></button>
+    <button id="replay">${icons.play}重播开屏</button>
+  </div>
   <button id="disable">还原客户端外观</button>
 </aside>`;
   shadow.append(style, shell);
@@ -423,6 +433,12 @@
   function render() {
     dirty = true;
     renderFiles();
+    $("#usage").hidden = !live;
+    set("#tps", Number.isFinite(data.tps) ? data.tps.toFixed(1) + " tok/s" : "—");
+    set("#hit", Number.isFinite(data.cacheHit) ? data.cacheHit.toFixed(1) + "%" : "—");
+    set("#split", Number.isFinite(data.cached)
+      ? data.cached.toLocaleString() + " / " + (data.input - data.cached).toLocaleString()
+      : "—");
     $("#quota").hidden = data.quota.length < 2;
     if (data.quota.length) {
       const q = data.quota[quotaIndex % data.quota.length];
@@ -478,6 +494,23 @@
     $on(input, "input", change);
     input.parentElement.hidden = !live && id !== "dim";
   }
+  let stopIntro;
+  function showIntro() {
+    stopIntro?.();
+    settings(false);
+    stopIntro = playIgnition(signal, palette[scene].ink);
+  }
+  function updateIntroButton() {
+    $("#intro").setAttribute("aria-checked", String(prefs.intro));
+    set("#intro span", prefs.intro ? "开" : "关");
+  }
+  updateIntroButton();
+  $on($("#intro"), "click", () => {
+    prefs.intro = !prefs.intro;
+    updateIntroButton();
+    save();
+  });
+  $on($("#replay"), "click", showIntro);
   $("#disable").hidden = !live;
   $on($("#disable"), "click", () => {
     prefs.enabled = false;
@@ -590,6 +623,13 @@
   playback();
   render();
   animate(0);
+  if (prefs.enabled && prefs.intro && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    if (document.hidden) {
+      document.addEventListener("visibilitychange", showIntro, { once: true, signal });
+    } else {
+      showIntro();
+    }
+  }
   if (live) {
     try {
       watchClient(receiveStatus, signal);

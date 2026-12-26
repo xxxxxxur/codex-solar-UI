@@ -275,3 +275,18 @@ details > div {
 #info:empty {
   display: none;
 }
+#usage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px;
+  border-top: 1px solid #d5e8ff1c;
+  padding-top: 12px;
+  font-size: 12px;
+  color: #bdcde3;
+}
+#usage dd {
+  margin: 0;
+  text-align: right;
+  font: 13px Consolas, monospace;
+  color: var(--ink);
+}

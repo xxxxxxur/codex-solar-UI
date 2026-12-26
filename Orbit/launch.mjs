@@ -12,7 +12,7 @@ const scenes = ["Luna", "Terra", "Sol", "Astra"];
 const read = (path) => readFileSync(path, "utf8").replace(/^\uFEFF/, "");
 const helperDir = join(process.env.LOCALAPPDATA, "OrbitCabin");
 const helper = join(helperDir, "OrbitWindow.exe");
-const scripts = ["planes.js", "signals.js", "projection.js", "instruments.js", "orbit.js"]
+const scripts = ["planes.js", "signals.js", "projection.js", "instruments.js", "ignition.js", "orbit.js"]
   .map(read)
   .join("\n");
 const styles = read("host.css");
